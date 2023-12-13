@@ -32,7 +32,7 @@ def print_encypted_matrix(m):
     nb_columns = len(m[0])
     for i in range(len(m)):
         for j in range(nb_columns):
-            print(m[i][j], end = "\t")
+            print(m[i][j], end = " ")
         
 def get_key_matrix(key):
     size_matrix = math.sqrt(len(key))
