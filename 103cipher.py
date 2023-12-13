@@ -22,17 +22,21 @@ def multiplie_matrix(m1, m2):
     return result
     
 def print_matrix(m):
+    liste_ligne = []
     nb_columns = len(m[0])
     for i in range(len(m)):
         for j in range(nb_columns):
-            print(m[i][j], end = "\t")
-        print()
+            liste_ligne.append(m[i][j])
+        print("\t".join( str(elt) for elt in liste_ligne))
+        liste_ligne = []
 
 def print_encypted_matrix(m):
+    liste = []
     nb_columns = len(m[0])
     for i in range(len(m)):
         for j in range(nb_columns):
-            print(m[i][j], end = " ")
+            liste.append(m[i][j])
+    print(" ".join( str(elt) for elt in liste))
         
 def get_key_matrix(key):
     size_matrix = math.sqrt(len(key))
