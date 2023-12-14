@@ -20,7 +20,7 @@ def good_round(nb):
 def multiplie_matrix(m1, m2):
     result = [[sum(m1[i][k] * m2[k][j] for k in range(len(m1[0]))) for j in range(len(m2[0]))] for i in range(len(m1))]
     return result
-    
+
 def print_matrix(m):
     liste_ligne = []
     nb_columns = len(m[0])
@@ -37,7 +37,7 @@ def print_encypted_matrix(m):
         for j in range(nb_columns):
             liste.append(m[i][j])
     print(" ".join( str(elt) for elt in liste))
-        
+
 def get_key_matrix(key):
     size_matrix = math.sqrt(len(key))
     size_matrix = math.ceil(size_matrix)
@@ -71,16 +71,61 @@ def print_final(key_matrix, encrypted_matrix):
     print()
     print("Encrypted message:")
     print_encypted_matrix(encrypted_matrix)
-    
-    
+
+def get_sub_matrix(m, i, j):
+    return([row[:j] + row[j+1:] for row in (m[:i]+m[i+1:])])
+
+def get_trans_matrix(m):
+    tmp = [[0 for _ in range(len(m))] for _ in range(len(m))]
+    for i in range (len(m)):
+        for j in range (len(m)):
+            tmp[i][j] = m[j][i]
+    return tmp
+
+def get_matrix_det(m):
+    if len(m) == 1:
+        return m[0][0]
+    if len(m) == 2:
+        return m[0][0]*m[1][1]*m[1][0]*m[0][1]
+    det = 0
+    for c in range (len(m)):
+        det += ((-1)**c * m[0][c] *get_matrix_det(get_sub_matrix(m,0,c)))
+    return det
+
+def get_matrix_inverse(m):
+    det = get_matrix_det(m)
+    if(len(m) == 2):
+        return [[m[1][1]/det, -1*m[0][1]/det],
+                [-1*m[1][0]/det, m[0][0]/det]]
+    cofac = []
+    for i in range (len(m)):
+        cofac_i = []
+        for j in range (len(m)):
+            sub_matrix = get_sub_matrix(m,i,j)
+            cofac_i.append((-1)**i+j*get_matrix_det(sub_matrix))
+        cofac.append(cofac_i)
+    cofac = get_matrix_det(cofac)
+    for i in range (len(cofac))
+        for j in range (len(cofac))
+            cofac[i][j] = cofac[i][j]/det
+    return cofac
+
 if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == "-h":
         description()
+        exit()
     if len(sys.argv) != 4:
         exit(84)
     if len(sys.argv[3]) > 1 or (sys.argv[3] != '0' and sys.argv[3] != '1'):
         exit(84)
-    key_matrix = get_key_matrix(sys.argv[2])
-    message_matrix = get_message_matrix(sys.argv[1], len(key_matrix[0]))
-    encrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
-    print_final(key_matrix, encrypted_matrix)
+    if (sys.argv[3] == '0'):
+        key_matrix = get_key_matrix(sys.argv[2])
+        message_matrix = get_message_matrix(sys.argv[1], len(key_matrix[0]))
+        encrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
+        print_final(key_matrix, encrypted_matrix)
+    if (sys.argv[3] == '1'):
+        key_matrix = get_key_matrix(sys.argv[2])
+        key_matrix = get_matrix_inverse(key_matrix)
+        message_matrix = get_ecrypted_message_matrix(sys.argv[1], len(key_matrix[0]))
+        decrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
+        print_final(key_matrix, decrypted_matrix)
