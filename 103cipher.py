@@ -17,6 +17,19 @@ def good_round(nb):
         nb = nb * -1
     return nb
 
+def is_num(c):
+    if c in "0123456789":
+        return 1
+    return 0
+
+def nb_spaces(str):
+    nb = 0
+
+    for c in str:
+        if c == " ":
+            nb += 1
+    return nb
+
 def multiplie_matrix(m1, m2):
     result = [[sum(m1[i][k] * m2[k][j] for k in range(len(m1[0]))) for j in range(len(m2[0]))] for i in range(len(m1))]
     return result
@@ -65,6 +78,27 @@ def get_message_matrix(message, nb_columns):
         j += 1
     return message_matrix
 
+def get_ecrypted_message_matrix(message, nb_columns):
+    nb_lines = math.ceil((nb_spaces(message) + 1) / nb_columns)
+    message_matrix = [[0 for loop in range(nb_columns)] for loop in range(nb_lines)]
+    j = 0
+    i = 0
+    nb = 0
+    for k in range(len(message)):
+        if is_num(message[k]):
+            nb += message[k]
+        elif message[k] == " ":
+            if j >= nb_columns:
+                i += 1
+                j = 0
+            message_matrix[i][j] = int(nb)
+            j += 1
+        else:
+            exit(84)
+    return message_matrix
+
+    
+
 def print_final(key_matrix, encrypted_matrix):
     print("Key matrix:")
     print_matrix(key_matrix)
@@ -104,23 +138,23 @@ def get_matrix_inverse(m):
             sub_matrix = get_sub_matrix(m,i,j)
             cofac_i.append((-1)**i+j*get_matrix_det(sub_matrix))
         cofac.append(cofac_i)
-    cofac = get_matrix_det(cofac)
-    for i in range (len(cofac))
-        for j in range (len(cofac))
+    cofac = get_trans_matrix(cofac)
+    for i in range (len(cofac)):
+        for j in range (len(cofac)):
             cofac[i][j] = cofac[i][j]/det
     return cofac
 
 if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == "-h":
         description()
-        exit()
+        exit(0)
     if len(sys.argv) != 4:
         exit(84)
     if len(sys.argv[3]) > 1 or (sys.argv[3] != '0' and sys.argv[3] != '1'):
         exit(84)
     if (sys.argv[3] == '0'):
         key_matrix = get_key_matrix(sys.argv[2])
-        message_matrix = get_message_matrix(sys.argv[1], len(key_matrix[0]))
+        message_matrix = get_messagge_matrix(sys.argv[1], len(key_matrix[0]))
         encrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
         print_final(key_matrix, encrypted_matrix)
     if (sys.argv[3] == '1'):
