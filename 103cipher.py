@@ -40,16 +40,24 @@ def print_matrix(m):
     for i in range(len(m)):
         for j in range(nb_columns):
             liste_ligne.append(m[i][j])
-        print("\t".join( str(elt) for elt in liste_ligne))
+        print("\t".join( str(round(elt, 3)) for elt in liste_ligne))
         liste_ligne = []
 
-def print_encypted_matrix(m):
+def print_encrypted_matrix(m):
     liste = []
     nb_columns = len(m[0])
     for i in range(len(m)):
         for j in range(nb_columns):
             liste.append(m[i][j])
-    print(" ".join( str(elt) for elt in liste))
+    print(" ".join(str(elt) for elt in liste))
+
+def print_decrypted_matrix(m):
+    liste = []
+    nb_columns = len(m[0])
+    for i in range(len(m)):
+        for j in range(nb_columns):
+            liste.append(m[i][j])
+    print("".join(chr(round(elt)) for elt in liste))
 
 def get_key_matrix(key):
     size_matrix = math.sqrt(len(key))
@@ -78,12 +86,12 @@ def get_message_matrix(message, nb_columns):
         j += 1
     return message_matrix
 
-def get_ecrypted_message_matrix(message, nb_columns):
+def get_encrypted_message_matrix(message, nb_columns):
     nb_lines = math.ceil((nb_spaces(message) + 1) / nb_columns)
     message_matrix = [[0 for loop in range(nb_columns)] for loop in range(nb_lines)]
     j = 0
     i = 0
-    nb = 0
+    nb = ""
     for k in range(len(message)):
         if is_num(message[k]):
             nb += message[k]
@@ -92,19 +100,33 @@ def get_ecrypted_message_matrix(message, nb_columns):
                 i += 1
                 j = 0
             message_matrix[i][j] = int(nb)
+            nb = ""
             j += 1
         else:
             exit(84)
+    if j >= nb_columns:
+        i += 1
+        j = 0
+    message_matrix[i][j] = int(nb)
+    nb = ""
+    j += 1
     return message_matrix
 
     
 
-def print_final(key_matrix, encrypted_matrix):
+def print_final_encrypted(key_matrix, encrypted_matrix):
     print("Key matrix:")
     print_matrix(key_matrix)
     print()
     print("Encrypted message:")
-    print_encypted_matrix(encrypted_matrix)
+    print_encrypted_matrix(encrypted_matrix)
+
+def print_final_decrypted(key_matrix, decrypted_matrix):
+    print("Key matrix:")
+    print_matrix(key_matrix)
+    print()
+    print("Encrypted message:")
+    print_decrypted_matrix(decrypted_matrix)
 
 def get_sub_matrix(m, i, j):
     return([row[:j] + row[j+1:] for row in (m[:i]+m[i+1:])])
@@ -154,12 +176,14 @@ if __name__ == '__main__':
         exit(84)
     if (sys.argv[3] == '0'):
         key_matrix = get_key_matrix(sys.argv[2])
-        message_matrix = get_messagge_matrix(sys.argv[1], len(key_matrix[0]))
+        message_matrix = get_message_matrix(sys.argv[1], len(key_matrix[0]))
         encrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
-        print_final(key_matrix, encrypted_matrix)
+        print_final_encrypted(key_matrix, encrypted_matrix)
     if (sys.argv[3] == '1'):
         key_matrix = get_key_matrix(sys.argv[2])
         key_matrix = get_matrix_inverse(key_matrix)
-        message_matrix = get_ecrypted_message_matrix(sys.argv[1], len(key_matrix[0]))
+        print(1)
+        message_matrix = get_encrypted_message_matrix(sys.argv[1], len(key_matrix[0]))
+        print(2)
         decrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
-        print_final(key_matrix, decrypted_matrix)
+        print_final_decrypted(key_matrix, decrypted_matrix)
