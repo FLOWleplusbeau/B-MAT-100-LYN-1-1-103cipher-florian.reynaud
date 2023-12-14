@@ -12,11 +12,6 @@ def description():
     print("    key       the encryption key, made of ASCII characters")
     print("    flag      0 for the message to be encrypted, 1 to be decrypted")
 
-def good_round(nb):
-    if nb > -0.01 and nb < 0:
-        nb = nb * -1
-    return nb
-
 def is_num(c):
     if c in "0123456789":
         return 1
@@ -112,8 +107,6 @@ def get_encrypted_message_matrix(message, nb_columns):
     j += 1
     return message_matrix
 
-    
-
 def print_final_encrypted(key_matrix, encrypted_matrix):
     print("Key matrix:")
     print_matrix(key_matrix)
@@ -166,24 +159,28 @@ def get_matrix_inverse(m):
             cofac[i][j] = cofac[i][j]/det
     return cofac
 
+def encrypt(key, message):
+    key_matrix = get_key_matrix(key)
+    message_matrix = get_message_matrix(message, len(key_matrix[0]))
+    encrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
+    print_final_encrypted(key_matrix, encrypted_matrix)
+
+def decrypt(key, message):
+    key_matrix = get_key_matrix(key)
+    key_matrix = get_matrix_inverse(key_matrix)
+    message_matrix = get_encrypted_message_matrix(message, len(key_matrix[0]))
+    decrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
+    print_final_decrypted(key_matrix, decrypted_matrix)
+
 if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == "-h":
         description()
         exit(0)
     if len(sys.argv) != 4:
         exit(84)
-    if len(sys.argv[3]) > 1 or (sys.argv[3] != '0' and sys.argv[3] != '1'):
-        exit(84)
     if (sys.argv[3] == '0'):
-        key_matrix = get_key_matrix(sys.argv[2])
-        message_matrix = get_message_matrix(sys.argv[1], len(key_matrix[0]))
-        encrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
-        print_final_encrypted(key_matrix, encrypted_matrix)
-    if (sys.argv[3] == '1'):
-        key_matrix = get_key_matrix(sys.argv[2])
-        key_matrix = get_matrix_inverse(key_matrix)
-        print(1)
-        message_matrix = get_encrypted_message_matrix(sys.argv[1], len(key_matrix[0]))
-        print(2)
-        decrypted_matrix = multiplie_matrix(message_matrix, key_matrix)
-        print_final_decrypted(key_matrix, decrypted_matrix)
+        encrypt(sys.argv[2], sys.argv[1])
+    elif (sys.argv[3] == '1'):
+        decrypt(sys.argv[2], sys.argv[1])
+    else:
+        exit(84)
