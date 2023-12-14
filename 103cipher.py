@@ -120,7 +120,7 @@ def get_matrix_det(m):
     if len(m) == 1:
         return m[0][0]
     if len(m) == 2:
-        return m[0][0]*m[1][1]*m[1][0]*m[0][1]
+        return m[0][0]*m[1][1]-m[0][1]*m[1][0]
     det = 0
     for c in range (len(m)):
         det += ((-1)**c * m[0][c] *get_matrix_det(get_sub_matrix(m,0,c)))
@@ -128,7 +128,7 @@ def get_matrix_det(m):
 
 def get_matrix_inverse(m):
     det = get_matrix_det(m)
-    if(len(m) == 2):
+    if len(m) == 2:
         return [[m[1][1]/det, -1*m[0][1]/det],
                 [-1*m[1][0]/det, m[0][0]/det]]
     cofac = []
@@ -136,7 +136,7 @@ def get_matrix_inverse(m):
         cofac_i = []
         for j in range (len(m)):
             sub_matrix = get_sub_matrix(m,i,j)
-            cofac_i.append((-1)**i+j*get_matrix_det(sub_matrix))
+            cofac_i.append(((-1)**(i+j))*get_matrix_det(sub_matrix))
         cofac.append(cofac_i)
     cofac = get_trans_matrix(cofac)
     for i in range (len(cofac)):
